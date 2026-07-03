@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum UserRole {
+  admin
+  standard
+}
+
+enum RecordStatus {
+  Em_analise
+  Aprovada
+  Rejeitada
+}
+
+model Record {
+  id             String        @id @default(cuid())
+  platform       String        @default("")
+  store          String        @default("")
+  orderId        String
+  orderValue     Float         @default(0)
+  returnQuantity Int           @default(1)
+  product        String        @default("")
+  status         RecordStatus  @default(Em_analise)
+  rawStatus      String?
+  reimbursement  Float         @default(0)
+  receivedDate   String?
+  sources        String        @default("[]")
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  deletedAt      DateTime?
+
+  @@map("records")
+}
+
+model ImportLog {
+  id        String   @id @default(cuid())
+  fileName  String
+  total     Int      @default(0)
+  created   Int      @default(0)
+  updated   Int      @default(0)
+  ignored   Int      @default(0)
+  failed    Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@map("import_logs")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  name         String
+  passwordHash String
+  role         UserRole  @default(standard)
+  permissions  String    @default("[]")
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("users")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorName  String
+  action     String
+  targetType String
+  targetId   String?
+  details    String   @default("{}")
+  createdAt  DateTime @default(now())
+
+  @@map("audit_logs")
+}
