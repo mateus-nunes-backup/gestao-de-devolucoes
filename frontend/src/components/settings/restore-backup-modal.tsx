@@ -55,7 +55,7 @@ export function RestoreBackupModal({ file, onClose, onRestored }: RestoreBackupM
           <p className="text-[10px] font-extrabold uppercase tracking-widest text-[#d44848]">Restaurar backup</p>
           <h2 className="mt-1 text-lg font-bold text-[#1f2937]">Substituir banco atual?</h2>
           <p className="mt-2 text-sm text-[#667085]">
-            Acao destrutiva. Registros, usuarios, historico de importacao e auditoria atuais serao trocados pelo arquivo selecionado.
+            Acao destrutiva. Registros, historico de importacao e auditoria atuais serao trocados pelo arquivo selecionado. A tabela de usuarios nao sera alterada.
           </p>
         </div>
 

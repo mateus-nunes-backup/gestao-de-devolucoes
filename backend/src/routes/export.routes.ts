@@ -241,13 +241,9 @@ exportRouter.post('/restore', requirePermission('users.manage'), async (req, res
       await tx.auditLog.deleteMany();
       await tx.importLog.deleteMany();
       await tx.record.deleteMany();
-      if (users.length > 0) {
-        await tx.user.deleteMany();
-      }
 
       if (records.length > 0) await tx.record.createMany({ data: records });
       if (importLogs.length > 0) await tx.importLog.createMany({ data: importLogs });
-      if (users.length > 0) await tx.user.createMany({ data: users as any[] });
       if (auditLogs.length > 0) await tx.auditLog.createMany({ data: auditLogs });
 
       await tx.auditLog.create({
@@ -262,7 +258,7 @@ exportRouter.post('/restore', requirePermission('users.manage'), async (req, res
             format: backup.meta?.format ?? 'unknown',
             records: records.length,
             importLogs: importLogs.length,
-            usersRestored: users.length,
+            usersRestored: 0,
             auditLogs: auditLogs.length,
           }),
         },
@@ -275,7 +271,7 @@ exportRouter.post('/restore', requirePermission('users.manage'), async (req, res
       restored: {
         records: records.length,
         importLogs: importLogs.length,
-        users: users.length,
+        users: 0,
         auditLogs: auditLogs.length,
       },
     });

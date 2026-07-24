@@ -126,3 +126,41 @@ describe('API Records', () => {
     });
   });
 });
+
+describe('API Backup Restore', () => {
+  it('POST /api/export/restore deve restaurar dados sem apagar ou modificar a tabela de usuarios', async () => {
+    // Obter dados de backup via export JSON
+    const exportRes = await fetch(`${getBaseUrl()}/api/export/json`, {
+      headers: authHeaders(),
+    });
+    expect(exportRes.status).toBe(200);
+    const backupJson = await exportRes.text();
+    const contentBase64 = Buffer.from(backupJson).toString('base64');
+
+    // Executar restauração
+    const restoreRes = await fetch(`${getBaseUrl()}/api/export/restore`, {
+      method: 'POST',
+      headers: {
+        ...authHeaders(),
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        fileName: 'backup-teste.json',
+        contentBase64,
+        password: 'MateusNunes@2026',
+      }),
+    });
+    const restoreData = await restoreRes.json();
+    expect(restoreRes.status).toBe(200);
+    expect(restoreData.success).toBe(true);
+    expect(restoreData.restored.users).toBe(0);
+
+    // Verificar se o usuário autenticado continua existindo e funcionando normalmente
+    const meRes = await fetch(`${getBaseUrl()}/api/auth/me`, {
+      headers: authHeaders(),
+    });
+    const meData = await meRes.json();
+    expect(meRes.status).toBe(200);
+    expect(meData.username).toBe('mateusnunes');
+  });
+});
