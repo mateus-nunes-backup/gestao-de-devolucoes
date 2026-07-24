@@ -115,8 +115,8 @@ if errorlevel 1 (
 echo.
 echo ==========================================
 echo   Compilacao concluida com sucesso!
-echo   Usuario admin padrao: danny
-echo   A senha esta definida no seed atual do projeto.
+echo   Usuarios admin: danny / mateusnunes
+echo   As senhas estao definidas no seed atual do projeto.
 echo   Use iniciar-sistema.bat para executar.
 echo ==========================================
 pause

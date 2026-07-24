@@ -12,11 +12,13 @@ export const dashboardService = {
     const totalValue = records.reduce((sum, record) => sum + Number(record.orderValue || 0), 0);
     const counts = { analysis: 0, approved: 0, rejected: 0 };
     let reimbursement = 0;
+    let rejectedValue = 0;
 
     for (const record of records) {
       const group = classifyStatus(getRecordStatusLabel(record.status));
       counts[group] += 1;
       if (group === 'approved') reimbursement += Number(record.reimbursement || 0);
+      if (group === 'rejected') rejectedValue += Number(record.orderValue || 0);
     }
 
     return {
@@ -26,6 +28,7 @@ export const dashboardService = {
       approved: counts.approved,
       rejected: counts.rejected,
       reimbursement,
+      rejectedValue,
       analysisPct: total ? Math.round((counts.analysis / total) * 100) : 0,
       rejectedPct: total ? Math.round((counts.rejected / total) * 100) : 0,
     };

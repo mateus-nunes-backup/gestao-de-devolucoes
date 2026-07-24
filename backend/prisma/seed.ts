@@ -114,6 +114,25 @@ async function seedUsers() {
       isActive: true,
     },
   });
+
+  await prisma.user.upsert({
+    where: { username: 'mateusnunes' },
+    update: {
+      name: 'Mateus Nunes',
+      passwordHash: hashPassword('MateusNunes@2026'),
+      role: UserRole.admin,
+      permissions: '[]',
+      isActive: true,
+    },
+    create: {
+      username: 'mateusnunes',
+      name: 'Mateus Nunes',
+      passwordHash: hashPassword('MateusNunes@2026'),
+      role: UserRole.admin,
+      permissions: '[]',
+      isActive: true,
+    },
+  });
 }
 
 async function main() {

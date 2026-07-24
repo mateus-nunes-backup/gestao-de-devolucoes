@@ -61,5 +61,5 @@ start "" "http://localhost:3001"
 echo ==========================================
 echo   Sistema ativo!
 echo   Frontend publicado via backend em http://localhost:3001
-echo   Usuario admin padrao do seed: danny
+echo   Usuarios admin do seed: danny / mateusnunes
 echo ==========================================

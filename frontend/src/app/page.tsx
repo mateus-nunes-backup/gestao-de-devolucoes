@@ -10,6 +10,7 @@ export default function DashboardPage() {
     approved: number;
     rejected: number;
     reimbursement: number;
+    rejectedValue: number;
     analysisPct: number;
     rejectedPct: number;
   } | null>(null);
@@ -68,7 +69,7 @@ export default function DashboardPage() {
         <KpiCard icon="↺" iconClass="text-[#4459d9] bg-[#edf0ff]" label="Total de devoluções" value={kpis.total} />
         <KpiCard icon="◷" iconClass="text-[#c88716] bg-[#fff7df]" label="Em análise" value={kpis.analysis} sub={`${kpis.analysisPct}% do total`} />
         <KpiCard icon="✓" iconClass="text-[#158f63] bg-[#e9f8f1]" label="Aprovadas" value={kpis.approved} sub={`${formatMoney(kpis.reimbursement)} reembolsados`} />
-        <KpiCard icon="×" iconClass="text-[#d44848] bg-[#fff0f0]" label="Rejeitadas" value={kpis.rejected} sub={`${kpis.rejectedPct}% do total`} />
+        <KpiCard icon="×" iconClass="text-[#d44848] bg-[#fff0f0]" label="Rejeitadas" value={kpis.rejected} sub={`${formatMoney(kpis.rejectedValue)} (${kpis.rejectedPct}% do total)`} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

@@ -25,7 +25,7 @@ beforeAll(async () => {
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ username: 'admin', password: 'admin123' }),
+    body: JSON.stringify({ username: 'mateusnunes', password: 'MateusNunes@2026' }),
   });
   const loginData = await loginRes.json();
 
@@ -56,7 +56,7 @@ describe('API Auth', () => {
     const data = await res.json();
 
     expect(res.status).toBe(200);
-    expect(data.username).toBe('admin');
+    expect(data.username).toBe('mateusnunes');
     expect(data.role).toBe('admin');
   });
 
@@ -77,6 +77,7 @@ describe('API Dashboard', () => {
     expect(data).toHaveProperty('analysis');
     expect(data).toHaveProperty('approved');
     expect(data).toHaveProperty('rejected');
+    expect(data).toHaveProperty('rejectedValue');
   });
 
   it('GET /api/dashboard/status-breakdown deve retornar lista de status agregados', async () => {

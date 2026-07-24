@@ -89,6 +89,7 @@ export interface DashboardKPIs {
   approved: number;
   reimbursement: number;
   rejected: number;
+  rejectedValue: number;
   analysisPct: number;
   rejectedPct: number;
 }

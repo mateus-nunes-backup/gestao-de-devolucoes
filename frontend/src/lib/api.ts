@@ -227,6 +227,7 @@ export const api = {
         approved: number;
         reimbursement: number;
         rejected: number;
+        rejectedValue: number;
         analysisPct: number;
         rejectedPct: number;
       }>('/dashboard/kpis'),
